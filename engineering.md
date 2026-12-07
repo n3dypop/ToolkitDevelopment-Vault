@@ -9,15 +9,15 @@
 ## 1. Tech Stack & Runtime
 
 ```autopilot
-runtime: node
-language: JavaScript
-framework: Node.js (ESM)
-package_manager: npm
-node_version: 22
+runtime: python
+language: Python
+framework: Python (stdlib / documentation validation)
+package_manager: none
+python_version: 3.12
 ```
 
-- Source code lives in: repository root modules
-- Tests live in: `tests/` and/or colocated `*.test.*`
+- Source code lives in: `guides/`, `patterns/`, `templates/`, `scripts/`
+- Tests live in: `scripts/test_*.py`
 - Repository agent rules: honor architectural/documentation rules in root `AGENTS.md` (never modify `AGENTS.md`).
 
 ---
@@ -26,12 +26,12 @@ node_version: 22
 
 ```autopilot
 install: none
-typecheck: none
-lint: none
-test: node --test
-test_single: node --test <file>
-test_coverage: node --test --experimental-test-coverage --test-reporter=lcov --test-reporter-destination=/tmp/ai-work/cov-out/lcov.info
-coverage_output: /tmp/ai-work/cov-out/lcov.info
+typecheck: python scripts/check-vault.py
+lint: python scripts/check-vault.py
+test: python -m unittest discover -s scripts -p "test_*.py" -v
+test_single: python -m unittest <file>
+test_coverage: python -m unittest discover -s scripts -p "test_*.py"
+coverage_output: coverage.json
 ```
 
 ```autopilot
@@ -46,7 +46,7 @@ coverage_exclude:
 ## 3. Test File Conventions & Gate 1 (Test-Files-Only) Regex
 
 ```autopilot
-test_file_regex: (^|/)(__tests__/.*|tests?/.+|.+\.(test|spec))\.[cm]?[jt]sx?$
+test_file_regex: ^scripts/test_[^/]+\.py$
 ```
 
 - Follow existing assertion and fixture conventions in the repository.
@@ -67,7 +67,7 @@ test_file_regex: (^|/)(__tests__/.*|tests?/.+|.+\.(test|spec))\.[cm]?[jt]sx?$
 ```autopilot
 security_critical_paths:
   - "**/migrations/**"
-  - "**/auth*"
+  - "**/auth/**"
   - ".github/**"
   - "AGENTS.md"
 ```
