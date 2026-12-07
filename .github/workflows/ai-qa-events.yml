@@ -25,10 +25,10 @@ jobs:
     permissions:
       contents: read
       pull-requests: write
-    uses: n3dypop/repo-autopilot/.github/workflows/layer1-pr-review.yml@ddcb4cc59d76324f0615295ed832a4129dcaf17e # v0.3.2
+    uses: n3dypop/repo-autopilot/.github/workflows/layer1-pr-review.yml@a52f16b23d226ce6b5dbacf9a060f6b00d3c9caa # v0.3.3
     with:
       repo_tier: 'B'
-      runtime: 'node'
+      runtime: 'python'
     secrets:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -48,10 +48,10 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
-    uses: n3dypop/repo-autopilot/.github/workflows/layer4-label-fix.yml@ddcb4cc59d76324f0615295ed832a4129dcaf17e # v0.3.2
+    uses: n3dypop/repo-autopilot/.github/workflows/layer4-label-fix.yml@a52f16b23d226ce6b5dbacf9a060f6b00d3c9caa # v0.3.3
     with:
       repo_tier: 'B'
-      runtime: 'node'
+      runtime: 'python'
     secrets:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
@@ -71,10 +71,10 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
-    uses: n3dypop/repo-autopilot/.github/workflows/layer5-prototype.yml@ddcb4cc59d76324f0615295ed832a4129dcaf17e # v0.3.2
+    uses: n3dypop/repo-autopilot/.github/workflows/layer5-prototype.yml@a52f16b23d226ce6b5dbacf9a060f6b00d3c9caa # v0.3.3
     with:
       repo_tier: 'B'
-      runtime: 'node'
+      runtime: 'python'
     secrets:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
       OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
